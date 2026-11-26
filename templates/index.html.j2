@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>{{ page_title }}</title>
+</head>
+<body>
+  <h1>{{ header_text }}</h1>
+  <p>Этот сервер настроен автоматически с помощью Ansible.</p>
+  <hr>
+  <ul>
+    <li><b>Имя хоста:</b> {{ ansible_facts['hostname'] }}</li>
+    <li><b>Операционная система:</b> {{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }}</li>
+    <li><b>Порт веб-сервера:</b> {{ nginx_port }}</li>
+  </ul>
+</body>
+</html>
