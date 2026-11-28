@@ -1,37 +1,5 @@
 ---
-- name: Профессиональное развертывание Nginx
+- name: Развертывание веб-сервера через роль
   hosts: test
-  vars:
-    page_title: "Ansible Production Lab"
-    header_text: "Сервер работает через шаблоны Jinja2!"
-    nginx_port: 80
-    web_root: /var/www/html
-
-  tasks:
-    - name: Установить Nginx
-      apt:
-        name: nginx
-        state: present
-        update_cache: yes
-
-    - name: Сгенерировать главную страницу из шаблона Jinja2
-      template:
-        src: templates/index.html.j2
-        dest: "{{ web_root }}/index.html"
-
-    - name: Сгенерировать конфиг сайта Nginx из шаблона
-      template:
-        src: templates/nginx.conf.j2
-        dest: /etc/nginx/sites-available/default
-      notify: Перезагрузить Nginx
-
-    - name: Убедиться, что служба Nginx запущена
-      service:
-        name: nginx
-        state: started
-
-  handlers:
-    - name: Перезагрузить Nginx
-      service:
-        name: nginx
-        state: reloaded
+  roles:
+    - nginx

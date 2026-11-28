@@ -1,0 +1,5 @@
+---
+page_title: "Ansible Role Lab"
+header_text: "Nginx развернут через Ansible Role!"
+nginx_port: 80
+web_root: /var/www/html
