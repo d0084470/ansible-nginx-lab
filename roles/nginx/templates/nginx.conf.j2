@@ -2,7 +2,7 @@ server {
     listen {{ nginx_port }};
     server_name localhost;
 
-    root {{ web_root }};
+    root {{ nginx_web_root }};
     index index.html;
 
     location / {
