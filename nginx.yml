@@ -1,5 +1,5 @@
 ---
 - name: Развертывание веб-сервера через роль
-  hosts: test
+  hosts: web
   roles:
     - nginx

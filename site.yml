@@ -1,0 +1,10 @@
+---
+- name: Настройка веб-серверов
+  hosts: web
+  roles:
+    - nginx
+
+- name: Настройка серверов баз данных
+  hosts: db
+  roles:
+    - postgres
