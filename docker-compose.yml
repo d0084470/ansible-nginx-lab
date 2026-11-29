@@ -1,0 +1,23 @@
+services:
+  web:
+    build: ./docker-node
+    image: ubuntu24-ansible
+    container_name: test-server
+    ports:
+      - "2222:22"
+      - "8080:80"
+    networks:
+      - lab-net
+
+  db:
+    build: ./docker-node
+    image: ubuntu24-ansible
+    container_name: db-server
+    ports:
+      - "2223:22"
+    networks:
+      - lab-net
+
+networks:
+  lab-net:
+    driver: bridge
