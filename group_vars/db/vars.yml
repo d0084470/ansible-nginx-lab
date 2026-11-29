@@ -1,0 +1,4 @@
+---
+postgres_db_name: "app_production"
+postgres_db_user: "app_user"
+postgres_db_password: "{{ vault_postgres_db_password }}"

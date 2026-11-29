@@ -27,6 +27,9 @@ jobs:
       - name: Установить ansible-lint
         run: pip install ansible-lint
 
+      - name: Установить коллекцию community.postgresql
+        run: ansible-galaxy collection install community.postgresql
+
       - name: Запустить проверку ansible-lint
-        run: ansible-lint nginx.yml
+        run: ansible-lint site.yml nginx.yml
 EOF
