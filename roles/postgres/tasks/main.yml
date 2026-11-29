@@ -29,3 +29,32 @@
     state: present
   become: true
   become_user: postgres
+
+- name: Установить пакет cron
+  ansible.builtin.apt:
+    name: cron
+    state: present
+
+- name: Создать директорию для резервных копий PostgreSQL
+  ansible.builtin.file:
+    path: /var/backups/postgres
+    state: directory
+    owner: postgres
+    group: postgres
+    mode: '0750'
+
+- name: Сгенерировать скрипт резервного копирования БД
+  ansible.builtin.template:
+    src: backup.sh.j2
+    dest: /usr/local/bin/pg_backup.sh
+    owner: postgres
+    group: postgres
+    mode: '0755'
+
+- name: Настроить ежедневный запуск бэкапа по расписанию (в 03:00)
+  ansible.builtin.cron:
+    name: "Daily PostgreSQL backup"
+    user: postgres
+    minute: "0"
+    hour: "3"
+    job: "/usr/local/bin/pg_backup.sh"
