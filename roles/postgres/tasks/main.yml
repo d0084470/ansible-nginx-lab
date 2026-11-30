@@ -58,3 +58,16 @@
     minute: "0"
     hour: "3"
     job: "/usr/local/bin/pg_backup.sh"
+
+- name: Разрешить PostgreSQL принимать подключения из сети
+  ansible.builtin.lineinfile:
+    path: /etc/postgresql/16/main/postgresql.conf
+    regexp: '^#?listen_addresses\s*='
+    line: "listen_addresses = '*'"
+  notify: Перезапустить PostgreSQL
+
+- name: Разрешить доступ пользователю app_user по паролю из Docker-сети
+  ansible.builtin.lineinfile:
+    path: /etc/postgresql/16/main/pg_hba.conf
+    line: "host    {{ postgres_db_name }}    {{ postgres_db_user }}    172.16.0.0/12    scram-sha-256"
+  notify: Перезапустить PostgreSQL

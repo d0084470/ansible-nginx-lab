@@ -1,17 +1,27 @@
 ---
-- name: Установить Nginx
+- name: Установить Nginx, Flask и драйвер PostgreSQL
   ansible.builtin.apt:
-    name: nginx
+    name:
+      - nginx
+      - python3-flask
+      - python3-psycopg2
     state: present
     update_cache: true
 
-- name: Сгенерировать главную страницу из шаблона Jinja2
-  ansible.builtin.template:
-    src: index.html.j2
-    dest: "{{ nginx_web_root }}/index.html"
-    mode: '0644'
+- name: Создать директорию для веб-приложения
+  ansible.builtin.file:
+    path: /opt/webapp
+    state: directory
+    mode: '0755'
 
-- name: Сгенерировать конфиг сайта Nginx из шаблона
+- name: Развернуть код Python-приложения из шаблона
+  ansible.builtin.template:
+    src: app.py.j2
+    dest: /opt/webapp/app.py
+    mode: '0640'
+  notify: Перезапустить веб-приложение
+
+- name: Настроить Nginx как Reverse Proxy
   ansible.builtin.template:
     src: nginx.conf.j2
     dest: /etc/nginx/sites-available/default
@@ -22,3 +32,8 @@
   ansible.builtin.service:
     name: nginx
     state: started
+
+- name: Запустить Python-приложение в фоне (если ещё не запущено)
+  ansible.builtin.shell: nohup python3 /opt/webapp/app.py > /var/log/webapp.log 2>&1 &
+  args:
+    creates: /var/log/webapp.log

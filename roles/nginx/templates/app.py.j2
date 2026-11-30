@@ -1,0 +1,36 @@
+from flask import Flask
+import psycopg2
+
+app = Flask(__name__)
+
+@app.route("/")
+def index():
+    try:
+        conn = psycopg2.connect(
+            host="db-server",
+            database="{{ postgres_db_name }}",
+            user="{{ postgres_db_user }}",
+            password="{{ postgres_db_password }}"
+        )
+        cur = conn.cursor()
+        cur.execute("SELECT version();")
+        db_version = cur.fetchone()[0]
+        cur.close()
+        conn.close()
+        status = f"<span style='color:green'>Подключено успешно!</span><br><small>{db_version}</small>"
+    except Exception as e:
+        status = f"<span style='color:red'>Ошибка подключения: {e}</span>"
+
+    return f"""
+    <!DOCTYPE html>
+    <html lang="ru">
+    <head><meta charset="utf-8"><title>Full-Stack DevOps Lab</title></head>
+    <body style="font-family: sans-serif; margin: 40px;">
+      <h1>Nginx Reverse Proxy &#8594; Python Flask &#8594; PostgreSQL</h1>
+      <p><b>Статус базы данных ({{ postgres_db_name }}):</b><br>{status}</p>
+    </body>
+    </html>
+    """
+
+if __name__ == "__main__":
+    app.run(host="127.0.0.1", port=5000)

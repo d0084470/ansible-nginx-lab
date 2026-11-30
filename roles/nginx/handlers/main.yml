@@ -3,3 +3,7 @@
   ansible.builtin.service:
     name: nginx
     state: reloaded
+
+- name: Перезапустить веб-приложение
+  ansible.builtin.shell: pkill -f [/]opt/webapp/app.py || true; nohup python3 /opt/webapp/app.py > /var/log/webapp.log 2>&1 &
+  changed_when: true
