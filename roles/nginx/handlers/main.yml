@@ -6,6 +6,8 @@
 
 - name: Перезапустить веб-приложение
   ansible.builtin.shell: |
-    kill $(ps aux | grep '[p]ython3 /opt/webapp/app.py' | awk '{print $2}') 2>/dev/null || true
+    PID=$(ss -tlnp 'sport = :5000' | grep -oP '(?<=pid=)\d+' | head -n 1)
+    if [ -n "$PID" ]; then kill "$PID" && sleep 1; fi
     nohup python3 /opt/webapp/app.py > /var/log/webapp.log 2>&1 &
   changed_when: true
+
