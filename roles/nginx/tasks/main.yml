@@ -35,11 +35,11 @@
 
 - name: Проверить, запущено ли Python-приложение
   ansible.builtin.shell: pgrep -f "[p]ython3 /opt/webapp/app.py"
-  register: webapp_process
+  register: nginx_webapp_process
   changed_when: false
   failed_when: false
 
 - name: Запустить Python-приложение в фоне (если не запущено)
   ansible.builtin.shell: nohup python3 /opt/webapp/app.py > /var/log/webapp.log 2>&1 &
-  when: webapp_process.rc != 0
+  when: nginx_webapp_process.rc != 0
   changed_when: true

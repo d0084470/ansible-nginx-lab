@@ -6,8 +6,10 @@
 
 - name: Перезапустить веб-приложение
   ansible.builtin.shell: |
+    set -o pipefail
     PID=$(ss -tlnp 'sport = :5000' | grep -oP '(?<=pid=)\d+' | head -n 1)
     if [ -n "$PID" ]; then kill "$PID" && sleep 1; fi
     nohup python3 /opt/webapp/app.py > /var/log/webapp.log 2>&1 &
+  args:
+    executable: /bin/bash
   changed_when: true
-
